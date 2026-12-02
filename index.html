@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusConnect – College Portal Demo</title>
+<style>
+:root{--navy:#142746;--blue:#2563eb;--bg:#f4f7fb;--ink:#172033;--muted:#697586;--line:#e5eaf1}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:600}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}.muted{color:var(--muted)}.small{font-size:12px}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#edf4ff,#f7f9fc)}
+.login{width:min(430px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 18px 55px #14274612}
+.brand{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:-.5px}.brand span{color:var(--blue)}
+.primary{width:100%;margin-top:18px;padding:12px}.link{background:none;color:var(--blue);padding:0;font-weight:600}.right{text-align:right;margin-top:10px}
+.app{display:none;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:white;padding:22px 15px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column}
+.sidebar .brand{color:white;padding:0 10px 25px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#d7e1f0;text-align:left;font-weight:500}.nav button.active,.nav button:hover{background:#ffffff1c;color:#fff}.sidefoot{margin-top:auto;color:#b9c7da;font-size:12px;padding:10px}
+main{margin-left:245px;padding:25px 30px;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.profile{position:relative}.profile>button{background:white;color:var(--ink);border:1px solid var(--line)}.menu{display:none;position:absolute;right:0;top:48px;background:white;border:1px solid var(--line);border-radius:12px;padding:8px;min-width:180px;box-shadow:0 10px 30px #0002;z-index:5}.menu button{display:block;width:100%;background:white;color:var(--ink);text-align:left}
+h1{font-size:26px;margin:0 0 5px}h2{font-size:18px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:15px}.stat{font-size:28px;font-weight:750;margin-top:6px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#edf3ff;color:#2454a6;font-size:12px;font-weight:650}.notice{border-bottom:1px solid var(--line);padding:12px 0}.notice:last-child{border:0}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.formgrid .wide{grid-column:1/-1}.empty{padding:22px;text-align:center;color:var(--muted)}.bar{height:9px;background:#e9eef5;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#2563eb}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}
+@media(max-width:800px){.sidebar{width:70px;padding:18px 8px}.sidebar .brand{font-size:0;padding:0 8px 22px}.sidebar .brand:after{content:"CC";font-size:18px}.nav button{font-size:0;text-align:center}.nav button:before{content:attr(data-icon);font-size:18px}.sidefoot{display:none}main{margin-left:70px;padding:18px 14px}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid,.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.top{align-items:flex-start}h1{font-size:22px}}
+</style></head>
+<body>
+<section id="loginScreen" class="login-wrap"><div class="login">
+<div class="brand">Campus<span>Connect</span></div><p class="muted">Your college. Your information. One platform.</p>
+<h2 style="margin-top:25px">Welcome back</h2><p class="muted small">Sign in using your registered college account.</p>
+<form id="loginForm"><label>College Email / User ID</label><input id="email" type="text" placeholder="Enter your college email or ID" required><label>Password</label><input id="password" type="password" placeholder="Enter your password" required><div class="right"><button type="button" class="link" id="forgot">Forgot Password?</button></div><button class="primary">Sign In</button></form>
+<p id="loginMsg" class="small muted"></p><p class="small muted" style="text-align:center;margin-top:20px">Your role is identified automatically after login.</p>
+</div></section>
+<div id="app" class="app"><aside class="sidebar"><div class="brand">Campus<span>Connect</span></div><div class="nav" id="nav">
+<button class="active" data-page="Dashboard" data-icon="▦">▦ &nbsp; Dashboard</button><button data-page="Announcements" data-icon="◉">◉ &nbsp; Announcements</button><button data-page="Timetable" data-icon="▤">▤ &nbsp; Timetable</button><button data-page="Attendance" data-icon="◷">◷ &nbsp; Attendance</button><button data-page="Tasks & Seminars" data-icon="✓">✓ &nbsp; Tasks & Seminars</button>
+</div><div class="sidefoot">College communication, made simple.</div></aside>
+<main><header class="top"><div><h1 id="pageTitle">Dashboard</h1><div class="muted small" id="welcome"></div></div><div class="profile"><button id="profileBtn">● <span id="profileName">Profile</span> ▾</button><div class="menu" id="profileMenu"><button id="securityBtn">Account Security</button><button id="logoutBtn">Sign out</button></div></div></header>
+<section id="content"></section></main></div>
+<script>
+const users={
+'admin@campusconnect.demo':{pass:'demo123',name:'System Admin',role:'System Admin',dept:'All'},
+'principal@campusconnect.demo':{pass:'demo123',name:'Principal',role:'Principal',dept:'All'},
+'vp@campusconnect.demo':{pass:'demo123',name:'Vice Principal',role:'Vice Principal',dept:'All'},
+'hod.cse@campusconnect.demo':{pass:'demo123',name:'CSE HOD',role:'HOD',dept:'CSE'},
+'teacher.csed@campusconnect.demo':{pass:'demo123',name:'CSE-D Class Teacher',role:'Class Teacher',dept:'CSE',section:'CSE-D'},
+'student.csed@campusconnect.demo':{pass:'demo123',name:'CSE-D Student',role:'Student',dept:'CSE',section:'CSE-D'}
+};
+let current=null,page='Dashboard';
+let announcements=JSON.parse(localStorage.getItem('cc_announcements')||'[]');
+let tasks=JSON.parse(localStorage.getItem('cc_tasks')||'[]');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('cc_announcements',JSON.stringify(announcements));localStorage.setItem('cc_tasks',JSON.stringify(tasks))}
+function canPost(){return ['System Admin','Principal','Vice Principal','HOD','Class Teacher'].includes(current.role)}
+function audienceOK(item){if(['System Admin','Principal','Vice Principal'].includes(current.role))return true;if(current.role==='HOD')return item.audience==='College'||item.audience==='CSE';return item.audience==='College'||item.audience==='CSE'||item.audience==='CSE-D'}
+$('loginForm').onsubmit=e=>{e.preventDefault();let id=$('email').value.trim().toLowerCase(),u=users[id];if(!u||u.pass!==$('password').value){$('loginMsg').textContent='Login details not recognised. Please check and try again.';return}current={...u,id};$('loginScreen').style.display='none';$('app').style.display='block';$('profileName').textContent=u.name;$('welcome').textContent=u.role+' · '+u.dept;render()};
+$('forgot').onclick=()=>{let id=$('email').value.trim().toLowerCase();if(!users[id]){alert('Enter a registered demo email first.');return}let p=prompt('Demo mode: enter a new password (no email will be sent).');if(p&&p.length>=4){users[id].pass=p;alert('Password changed in this browser only.');}else if(p)alert('Use at least 4 characters.')};
+$('profileBtn').onclick=()=>{$('profileMenu').style.display=$('profileMenu').style.display==='block'?'none':'block'};
+$('securityBtn').onclick=()=>{ $('profileMenu').style.display='none';$('content').innerHTML=`<div class="card"><h2>Account Security</h2><p class="muted small">Change the password for this browser demo.</p><label>Current password</label><input id="oldPass" type="password"><label>New password</label><input id="newPass" type="password"><label>Confirm new password</label><input id="confirmPass" type="password"><button style="margin-top:15px" onclick="changePass()">Update Password</button></div>`;$('pageTitle').textContent='Account Security'};
+window.changePass=()=>{let a=$('oldPass').value,b=$('newPass').value,c=$('confirmPass').value;if(a!==current.pass)return alert('Current password is incorrect.');if(b.length<4||b!==c)return alert('New passwords must match and contain at least 4 characters.');current.pass=b;users[current.id].pass=b;alert('Password updated in this browser demo.')};
+$('logoutBtn').onclick=()=>location.reload();
+$('nav').onclick=e=>{let b=e.target.closest('button[data-page]');if(!b)return;page=b.dataset.page;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));render()};
+function render(){ $('pageTitle').textContent=page;let c=$('content');
+if(page==='Dashboard'){c.innerHTML=`<div class="grid"><div class="card"><div class="muted">My role</div><div class="stat" style="font-size:21px">${current.role}</div></div><div class="card"><div class="muted">Announcements</div><div class="stat">${announcements.filter(audienceOK).length}</div></div><div class="card"><div class="muted">Tasks & Seminars</div><div class="stat">${tasks.filter(t=>t.audience==='College'||t.audience===current.section||t.audience===current.dept).length}</div></div></div><div class="card"><h2>Latest Announcements</h2>${announcementList()}</div><div class="card"><h2>Upcoming Tasks</h2>${taskList()}</div>`}
+if(page==='Announcements'){c.innerHTML=`<div class="card"><div class="row between"><h2>Announcements</h2>${canPost()?'<button onclick="showAnnouncementForm()">+ Add Announcement</button>':''}</div><div id="announceForm"></div>${announcementList()}</div>`}
+if(page==='Timetable'){let days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];let subjects=current.section==='CSE-D'?['Mathematics','C Programming','Physics','English','BEEE']:['Mathematics','Programming','Chemistry','English','Engineering'];c.innerHTML=`<div class="card"><div class="row between"><h2>${current.section||current.dept} Timetable</h2><span class="pill">Sample timetable</span></div><table class="table"><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:15–12:15</th><th>1:15–2:15</th></tr>${days.map((d,i)=>`<tr><td>${d}</td><td>${subjects[i%5]}</td><td>${subjects[(i+1)%5]}</td><td>${subjects[(i+2)%5]}</td><td>${subjects[(i+3)%5]}</td></tr>`).join('')}</table></div>`}
+if(page==='Attendance'){
+if(['System Admin','Principal','Vice Principal','HOD'].includes(current.role)){
+let rows=[
+{dept:'CSE',students:420,present:354,absent:66,pct:84},
+{dept:'ECE',students:360,present:288,absent:72,pct:80},
+{dept:'EEE',students:240,present:185,absent:55,pct:77},
+{dept:'MECH',students:180,present:142,absent:38,pct:79},
+{dept:'CIVIL',students:160,present:125,absent:35,pct:78}
+];
+if(current.role==='HOD') rows=rows.filter(r=>r.dept===current.dept);
+let total=rows.reduce((s,r)=>s+r.students,0),present=rows.reduce((s,r)=>s+r.present,0),absent=rows.reduce((s,r)=>s+r.absent,0),overall=total?Math.round(present/total*100):0;
+c.innerHTML=`<div class="row between"><div><h2>Overall Student Attendance</h2><p class="muted small">${current.role==='HOD'?'Department overview · '+current.dept:'College-wide overview'}</p></div><span class="pill">Management view</span></div><div class="grid"><div class="card"><div class="muted">Overall attendance</div><div class="stat">${overall}%</div><div class="bar"><i style="width:${overall}%"></i></div><p class="small muted">Target: 75% · Sample data</p></div><div class="card"><div class="muted">Total students</div><div class="stat">${total.toLocaleString('en-IN')}</div></div><div class="card"><div class="muted">Present / Absent</div><div class="stat" style="font-size:22px">${present.toLocaleString('en-IN')} / ${absent.toLocaleString('en-IN')}</div></div></div><div class="card"><h2>${current.role==='HOD'?'CSE':'Department-wise'} Attendance</h2><table class="table"><tr><th>Department</th><th>Students</th><th>Present</th><th>Absent</th><th>Attendance</th></tr>${rows.map(r=>`<tr><td>${r.dept}</td><td>${r.students}</td><td>${r.present}</td><td>${r.absent}</td><td><b>${r.pct}%</b><div class="bar"><i style="width:${r.pct}%"></i></div></td></tr>`).join('')}</table><p class="small muted">Illustrative figures only. Connect the college attendance database to show live, verified attendance.</p></div>`;
+}else{
+c.innerHTML=`<div class="grid"><div class="card"><div class="muted">My overall attendance</div><div class="stat">82%</div><div class="bar"><i style="width:82%"></i></div><p class="small muted">Target: 75% · Sample data</p></div><div class="card"><div class="muted">Present days</div><div class="stat">41</div></div><div class="card"><div class="muted">Absent days</div><div class="stat">9</div></div></div><div class="card"><h2>Subject-wise Attendance</h2>${['Mathematics','C Programming','Physics','English','BEEE'].map((s,i)=>`<p>${s} <b style="float:right">${[88,80,76,90,76][i]}%</b></p><div class="bar"><i style="width:${[88,80,76,90,76][i]}%"></i></div>`).join('')}<p class="small muted">Illustrative figures only; not connected to official college attendance.</p></div>`;
+}
+}
+if(page==='Tasks & Seminars'){c.innerHTML=`<div class="card"><div class="row between"><h2>Tasks & Seminars</h2>${canPost()?'<button onclick="showTaskForm()">+ Create Task</button>':''}</div><div id="taskForm"></div>${taskList()}</div>`}
+}
+function announcementList(){let arr=announcements.filter(audienceOK);return arr.length?arr.slice().reverse().map(a=>`<div class="notice"><div class="row between"><b>${esc(a.title)}</b><span class="pill">${esc(a.priority)}</span></div><p>${esc(a.message)}</p><div class="small muted">${esc(a.category)} · ${esc(a.audience)} · ${esc(a.by)}</div></div>`).join(''):'<div class="empty">No announcements yet.</div>'}
+function taskList(){let arr=tasks.filter(t=>t.audience==='College'||t.audience===current.section||t.audience===current.dept);return arr.length?arr.slice().reverse().map((t,i)=>`<div class="notice"><div class="row between"><b>${esc(t.title)}</b><span class="pill">${esc(t.type)}</span></div><p>${esc(t.details)}</p><div class="small muted">Due: ${esc(t.due)} · ${esc(t.audience)}</div>${current.role==='Student'?`<button style="margin-top:8px" onclick="alert('Marked as completed for this demo session.')">Mark Completed</button>`:''}</div>`).join(''):'<div class="empty">No tasks or seminars assigned yet.</div>'}
+function showAnnouncementForm(){$('announceForm').innerHTML=`<div class="card" style="background:#f8faff"><div class="formgrid"><div class="wide"><label>Title</label><input id="aTitle"></div><div class="wide"><label>Message</label><textarea id="aMsg" rows="3"></textarea></div><div><label>Category</label><select id="aCat"><option>General</option><option>Academic</option><option>Event</option><option>Opportunity</option><option>Urgent</option></select></div><div><label>Priority</label><select id="aPri"><option>Normal</option><option>Important</option><option>Urgent</option></select></div><div><label>Audience</label><select id="aAud">${audienceOptions()}</select></div><div><label>Expiry date</label><input id="aExpiry" type="date"></div></div><button style="margin-top:14px" onclick="publishAnnouncement()">Publish</button> <button style="background:#e8edf5;color:#223" onclick="$('announceForm').innerHTML=''">Cancel</button></div>`}
+function showTaskForm(){$('taskForm').innerHTML=`<div class="card" style="background:#f8faff"><div class="formgrid"><div><label>Title</label><input id="tTitle"></div><div><label>Type</label><select id="tType"><option>Assignment</option><option>Seminar</option><option>Project</option></select></div><div class="wide"><label>Instructions</label><textarea id="tDetails" rows="2"></textarea></div><div><label>Audience</label><select id="tAud">${audienceOptions()}</select></div><div><label>Due date</label><input id="tDue" type="date"></div></div><button style="margin-top:14px" onclick="publishTask()">Assign Task</button> <button style="background:#e8edf5;color:#223" onclick="$('taskForm').innerHTML=''">Cancel</button></div>`}
+function audienceOptions(){let opts=['College','CSE','CSE-D'];if(current.role==='Class Teacher')opts=['CSE-D'];if(current.role==='HOD')opts=['CSE','CSE-D'];return opts.map(x=>`<option>${x}</option>`).join('')}
+window.publishAnnouncement=()=>{let title=$('aTitle').value.trim(),message=$('aMsg').value.trim();if(!title||!message)return alert('Enter a title and message.');announcements.push({title,message,category:$('aCat').value,priority:$('aPri').value,audience:$('aAud').value,by:current.name});save();render()};
+window.publishTask=()=>{let title=$('tTitle').value.trim();if(!title)return alert('Enter a task title.');tasks.push({title,details:$('tDetails').value,type:$('tType').value,audience:$('tAud').value,due:$('tDue').value});save();render()};
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script></body></html>
